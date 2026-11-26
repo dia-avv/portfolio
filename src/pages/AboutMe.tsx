@@ -11,7 +11,6 @@ import html from "../assets/images/html.png";
 import css from "../assets/images/css.png";
 import github from "../assets/images/github.png";
 import firebase from "../assets/images/firebase.png";
-import vscode from "../assets/images/vscode.png";
 import vite from "../assets/images/vite.png";
 import node from "../assets/images/node.png";
 import framermotion from "../assets/images/framermotion.png";
@@ -76,7 +75,9 @@ export default function AboutMe() {
           />
           <div className={styles.info}>
             <h2 className={styles.name}>Andreea-Valentina Vulpasu</h2>
-            <p className={styles.roles}>Frontend Developer | Content Creator</p>
+            <p className={styles.roles}>
+              Marketing &amp; Content Creator | Frontend Developer
+            </p>
           </div>
         </motion.div>
 
@@ -99,16 +100,12 @@ export default function AboutMe() {
               I’m originally from Romania, now based in <strong>Aarhus</strong>.
               <br />
               <br />
-              Outside of studies, I’m a bit of a puzzle addict 🧩 —{" "}
+              Outside of studies, I’m a bit of a puzzle addict 🧩{" "}
               <strong>Sudoku</strong> is my go-to (and the reason my portfolio
-              looks the way it does!). I also play volleyball, love discovering
-              Aarhus with friends and on quiet days you’ll probably find me
-              rewatching one of my favorite TV shows, <em>Friends</em>.
-              <br />
-              <br />
-              🏎️ As a Formula 1 fan, my dream is to one day bring my creative
-              skills into the world of motorsport media, combining speed,
-              storytelling and strategy.
+              looks the way it does!). I also play volleyball, volunteer as a{" "}
+              <strong>bartender</strong> 🍸, love discovering Aarhus with
+              friends and on quiet days you’ll probably find me rewatching one
+              of my favorite TV shows, <em>Friends</em>.
             </p>
           </motion.div>
 
@@ -117,22 +114,14 @@ export default function AboutMe() {
             <h3>Where I Work Best</h3>
             <ul>
               {[
+                { src: figma, label: "Figma" },
                 { src: react, label: "React" },
                 { src: typescript, label: "TypeScript" },
                 { src: javascript, label: "JavaScript" },
                 { src: tailwind, label: "Tailwind" },
                 { src: html, label: "HTML" },
                 { src: css, label: "CSS" },
-                { src: github, label: "GitHub" },
-                { src: firebase, label: "Firebase" },
-                { src: vscode, label: "Visual Studio Code" },
-                { src: vite, label: "Vite" },
-                { src: node, label: "Node.js" },
-                { src: framermotion, label: "Framer Motion" },
-                { src: next, label: "Next.js" },
                 { src: supabase, label: "Supabase" },
-                { src: wordpress, label: "WordPress" },
-                { src: magento, label: "Magento" },
               ].map((tool, i) => (
                 <motion.li
                   key={i}
@@ -153,10 +142,17 @@ export default function AboutMe() {
             <h3>But I Know My Way Around In</h3>
             <ul>
               {[
-                { src: figma, label: "Figma" },
                 { src: photoshop, label: "Photoshop" },
                 { src: premierepro, label: "Premiere Pro" },
                 { src: aftereffects, label: "After Effects" },
+                { src: next, label: "Next.js" },
+                { src: node, label: "Node.js" },
+                { src: framermotion, label: "Framer Motion" },
+                { src: firebase, label: "Firebase" },
+                { src: wordpress, label: "WordPress" },
+                { src: magento, label: "Magento" },
+                { src: github, label: "GitHub" },
+                { src: vite, label: "Vite" },
                 { src: notion, label: "Notion" },
               ].map((tool, i) => (
                 <motion.li

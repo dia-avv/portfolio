@@ -1,54 +1,50 @@
-/* page background */
+/* page */
 .container {
   background: var(--color-orange);
-  padding: 1.25rem;
+  padding: 2rem 1.25rem;
 }
 
-/* center a single big card like your About box */
-.shell {
-  display: flex;
-  justify-content: center;
+.hero,
+.content,
+.footerNav {
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
-.card {
-  width: min(1000px, 96vw);
+/* ---------- hero ---------- */
+.hero {
   background: var(--color-beige);
   border: 4px solid var(--color-blue);
   border-radius: 1rem;
   box-shadow: 0 6px 0 var(--color-blue);
-  overflow: hidden;
-}
-
-/* top banner area */
-.hero {
-  padding: 1.25rem 1.5rem;
-  border-bottom: 3px solid var(--color-blue);
+  padding: 1.75rem;
+  color: var(--color-blue);
 }
 
 .title {
-  margin: 0 0 0.25rem;
+  margin: 0.5rem 0 0.5rem;
   color: var(--color-blue);
   font-family: var(--font-heading);
+  font-size: clamp(28px, 4.5vw, 44px);
   line-height: 1.1;
 }
 
 .subtitle {
-  margin: 0 0 1rem;
+  margin: 0 0 1.5rem;
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 65ch;
   color: var(--color-blue);
-  opacity: 0.95;
-  font-family: var(--font-body);
 }
 
-/* pill badges like your site */
 .badges {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1rem;
 }
 
 .badge {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--color-orange);
   background: #fff;
@@ -58,73 +54,178 @@
   font-family: var(--font-body);
 }
 
-/* cover image with blue border + shadow lip */
+/* quick facts bar */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  margin: 0 0 1.5rem;
+  border-top: 2px solid var(--color-blue);
+  border-bottom: 2px solid var(--color-blue);
+}
+
+.fact {
+  padding: 0.85rem 1rem 0.85rem 0;
+}
+
+.fact dt {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-orange);
+  margin-bottom: 0.25rem;
+}
+
+.fact dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
 .cover {
   width: 100%;
   height: auto;
+  display: block;
   border: 3px solid var(--color-blue);
   border-radius: 0.6rem;
-  box-shadow: 0 4px 0 var(--color-blue);
-  display: block;
-  margin: 1rem 0;
 }
 
-/* inner content sections */
+/* ---------- story ---------- */
 .content {
-  padding: 1.25rem 1.5rem 1.5rem;
+  padding: 1rem 0;
 }
 
-.section {
+/* plain text sections sit on a beige panel, no inner boxes */
+.section,
+.showcase,
+.outcome {
+  margin: 1.5rem 0;
+  padding: 1.75rem;
+  background: var(--color-beige);
+  border-radius: 1rem;
   color: var(--color-blue);
   font-family: var(--font-body);
-  margin: 1rem 0;
-  padding: 1rem;
-  background: var(--color-beige);
-  border: 2px solid var(--color-blue);
-  border-radius: 0.75rem;
 }
 
-.section > h2 {
-  margin: 0 0 0.5rem;
-  font-weight: 800;
+.section > h2,
+.showcaseText > h2,
+.outcome > h2 {
+  margin: 0 0 0.75rem;
   color: var(--color-blue);
 }
 
-/* problem image */
-.problemPhoto {
-  width: 100%;
-  height: auto;
-  margin-top: 0.75rem;
-  border: 2px solid var(--color-blue);
-  border-radius: 0.5rem;
+.section p,
+.showcase p,
+.outcome p {
+  line-height: 1.6;
+  max-width: 70ch;
+  margin: 0;
 }
 
-/* process list as chunky cards */
+.lead {
+  font-size: 19px !important;
+}
+
+.roleList {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.6;
+  max-width: 70ch;
+}
+
+.roleList li {
+  margin-bottom: 0.4rem;
+}
+
+.roleList li::marker {
+  color: var(--color-orange);
+}
+
+/* showcase: images get the room */
+.showcaseText {
+  margin-bottom: 1.25rem;
+}
+
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.wideImage,
+.gridImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.6rem;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.wideImage {
+  margin-top: 1rem;
+}
+
+.stack .wideImage {
+  margin-top: 0;
+}
+
+.gridImage:hover,
+.wideImage:hover {
+  transform: translateY(-3px);
+}
+
+/* process */
 .process {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.step {
-  background: var(--color-beige);
-  border: 2px solid var(--color-blue);
-  border-radius: 0.75rem;
-  padding: 0.75rem;
-  box-shadow: 0 3px 0 var(--color-blue);
-  width: 260px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
 }
 
 .step h3 {
-  margin: 0 0 0.25rem;
+  margin: 0.5rem 0 0.25rem;
+  font-size: 15px;
   color: var(--color-blue);
 }
 
-/* technologies pills with icons */
+.step p {
+  font-size: 15px;
+}
+
+.stepNumber {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-blue);
+  color: var(--color-beige);
+  font-weight: 800;
+  font-family: var(--font-body);
+}
+
+/* outcome stands out */
+.outcome {
+  background: var(--color-blue);
+  color: var(--color-beige);
+}
+
+.outcome > h2 {
+  color: var(--color-beige);
+}
+
+/* tech pills */
 .techList {
   list-style: none;
   margin: 0;
@@ -138,7 +239,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  background: var(--color-beige);
+  background: #fff;
   border: 2px solid var(--color-blue);
   border-radius: 0.6rem;
   padding: 0.35rem 0.6rem;
@@ -151,6 +252,7 @@
   object-fit: contain;
 }
 
+/* links */
 .links {
   list-style: none;
   margin: 0;
@@ -161,25 +263,24 @@
 }
 
 .links li {
-  background: var(--color-beige);
+  background: #fff;
   border: 2px solid var(--color-blue);
   border-radius: 0.6rem;
   box-shadow: 0 3px 0 var(--color-blue);
 }
 
-.links a {
+.link {
   display: block;
-  padding: 0.35rem 0.6rem;
+  padding: 0.4rem 0.75rem;
   text-decoration: none;
   font-family: var(--font-body);
-  font-weight: 400;
+  font-weight: 700;
   color: var(--color-orange);
-  transition: color 0.2s ease;
 }
 
-/* footer nav link */
+/* footer nav */
 .footerNav {
-  padding: 0 1.5rem 1.25rem;
+  padding: 0.5rem 0 1rem;
 }
 
 .back {
@@ -193,29 +294,11 @@
   color: var(--color-beige);
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 0.75rem;
-  margin-top: 0.5rem;
-}
-
-.galleryImage {
-  width: 100%;
-  height: 350px;                 /* consistent card size */
-  object-fit: cover;             /* crop nicely */
-  border: 2px solid var(--color-blue);
-  border-radius: 0.5rem;
-  box-shadow: 0 3px 0 var(--color-blue);
-  display: block;
-  cursor: zoom-in;
-}
-
-/* Lightbox */
+/* ---------- lightbox ---------- */
 .lightboxOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.8);
+  background: rgba(0, 0, 0, 0.85);
   z-index: 2000;
   display: grid;
   place-items: center;
@@ -228,25 +311,19 @@
   max-height: 92vh;
   display: grid;
   place-items: center;
-  outline: none;
 }
 
 .lightboxImage {
-  max-width: 96vw;
-  max-height: 92vh;
-  border: 4px solid var(--color-blue);
+  max-width: 92vw;
+  max-height: 90vh;
   border-radius: 12px;
-  box-shadow: 0 6px 0 var(--color-blue);
-  background: var(--color-beige);
   object-fit: contain;
 }
 
-/* controls */
 .lightboxClose,
 .lightboxPrev,
 .lightboxNext {
   position: absolute;
-  top: 0.5rem;
   background: var(--color-beige);
   color: var(--color-blue);
   border: 3px solid var(--color-blue);
@@ -258,39 +335,55 @@
   padding: 0.25rem 0.6rem;
 }
 
-.lightboxClose { right: 0.5rem; font-size: 1.4rem; }
+.lightboxClose {
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 1.4rem;
+}
 
 .lightboxPrev,
 .lightboxNext {
   top: 50%;
   transform: translateY(-50%);
   font-size: 1.6rem;
-  padding: 0.3rem 0.6rem;
 }
 
-.lightboxPrev { left: -0.5rem; }
-.lightboxNext { right: -0.5rem; }
+.lightboxPrev {
+  left: -0.5rem;
+}
+.lightboxNext {
+  right: -0.5rem;
+}
 
-/* responsive niceness */
+/* ---------- mobile ---------- */
 @media (max-width: 768px) {
   .container {
-    padding: 0.75rem;
+    padding: 1rem 0.75rem;
   }
   .hero,
-  .content,
-  .footerNav {
-    padding-left: 0.9rem;
-    padding-right: 0.9rem;
+  .section,
+  .showcase,
+  .outcome {
+    padding: 1.1rem;
   }
-  .card {
+  .hero {
     border-width: 3px;
     box-shadow: 0 5px 0 var(--color-blue);
   }
-  .badge {
-    font-size: 13px;
+  .subtitle {
+    font-size: 16px;
   }
-
-  .lightboxPrev { left: 0.25rem; }
-  .lightboxNext { right: 0.25rem; }
-  .lightboxClose { top: 0.25rem; right: 0.25rem; }
+  .lead {
+    font-size: 17px !important;
+  }
+  .lightboxPrev {
+    left: 0.25rem;
+  }
+  .lightboxNext {
+    right: 0.25rem;
+  }
+  .lightboxClose {
+    top: 0.25rem;
+    right: 0.25rem;
+  }
 }
